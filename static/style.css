@@ -1,0 +1,1210 @@
+/*===================================================================*/
+/* 1. RESET E TIPOGRAFIA BASE                                        */
+/*===================================================================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Cores Personalizadas (Estética CLARA, LIMPA e MONOCROMÁTICA: Branco, Cinza e Preto) */
+    --color-primary-dark: #1F2937; /* Preto/Cinza Escuro (Slate 900) - Para textos importantes e footer */
+    --color-primary-light: #4B5563; /* Cinza Principal (Slate 700) - Para botões/destaques */
+    --color-background: #F9FAFB; /* Fundo Muito Claro (Gray 50) */
+    --color-card-bg: #FFFFFF; /* Fundo de Cartão (Branco Puro) */
+    --color-text-dark: #111827; /* Texto Principal Mais Escuro (Gray 900) */
+    --color-text-light: #6B7280; /* Texto Secundário (Gray 500) */
+    --color-success: #10B981; /* Mantido Verde para funcionalidade de status */
+    --color-error: #EF4444; /* Mantido Vermelho para funcionalidade de status */
+}
+
+body {
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--color-background);
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text-dark);
+}
+
+/* Garante que o conteúdo principal ocupe o espaço restante */
+main {
+    flex: 1;
+    min-height: 80vh;
+    padding: 20px 10px; /* Aumentei o padding vertical */
+    padding-bottom: 70px; /* Espaço para o footer fixo */
+}
+
+/*===================================================================*/
+/* 2. CABEÇALHO (HEADER) E NAVEGAÇÃO                                 */
+/*===================================================================*/
+header {
+    height: 80px;
+    background: var(--color-card-bg); /* ESTÉTICA CLARA: Header CLARO (Branco) */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Sombra mais leve */
+    border-bottom: 1px solid #E2E8F0; /* Borda sutil de separação */
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-primary-dark); /* Texto do logo em cor escura */
+}
+
+header .logo img {
+    /* CORREÇÃO: Redimensionado o logo para um tamanho razoável */
+    height: 40px; 
+    width: auto;
+    border-radius: 6px;
+}
+header .logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700; /* Mais ousado */
+    margin: 0;
+    color: var(--color-primary-dark); /* Texto escuro no header claro */
+}
+
+header nav button {
+    padding: 10px 20px; /* Mais padding para um toque moderno */
+    background: var(--color-primary-light); /* Cor de destaque moderna (Cinza) */
+    border: none;
+    border-radius: 8px; /* Mais arredondado */
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 3px 6px rgba(75, 85, 99, 0.3); /* Sombra com nova cor primária */
+}
+
+header nav button:hover { 
+    background: #374151; /* Novo Cinza de hover (Slate 800) */
+    transform: translateY(-1px); /* Menos lift para ser mais sutil */
+    box-shadow: 0 4px 10px rgba(75, 85, 99, 0.4);
+}
+
+/*===================================================================*/
+/* 3. RODAPÉ (FOOTER)                                                */
+/*===================================================================*/
+footer {
+    height: 50px;
+    background: var(--color-primary-dark); /* Cor escura para contraste e legibilidade no footer */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #e9ecef;
+    font-size: 0.9rem;
+    
+    /* Posição Fixa */
+    position: fixed;
+    bottom: 0; 
+    left: 0;
+    width: 100%; 
+    z-index: 1000;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.15);
+}
+
+/*===================================================================*/
+/* 4. PÁGINA DE LOGIN E CADASTRO (#login, #register) - Estilo Card Centralizado */
+/*===================================================================*/
+#login, #register { /* COMBINADO: Estilos de centralização para ambas as páginas */
+    /* Centraliza o formulário dentro do main */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+.form-login, .form-register { /* COMBINADO: Estilos de card principal */
+    background-color: var(--color-card-bg);
+    padding: 40px;
+    border-radius: 16px; /* Mais arredondado */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Sombra MUITO leve */
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid #E2E8F0; /* Borda sutil */
+    border-top: 5px solid var(--color-primary-light); /* Destaque superior atualizado (Cinza) */
+}
+
+.form-login h2, .form-register h2 { /* COMBINADO: Título */
+    color: var(--color-primary-dark);
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+.form-login input[type="text"],
+.form-login input[type="password"],
+.form-register input[type="text"], /* ADICIONADO: Inputs de cadastro */
+.form-register input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #E2E8F0; /* Borda mais clara */
+    border-radius: 8px; /* Mais arredondado */
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-login input:focus, .form-register input:focus { /* COMBINADO: Foco do input */
+    border-color: var(--color-primary-light);
+    box-shadow: 0 0 0 3px rgba(75, 85, 99, 0.3); /* Glow Cinza Suave */
+    outline: none;
+}
+
+.form-login p, .form-register p { /* COMBINADO: Texto auxiliar */
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: var(--color-text-light);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.form-login p:hover, .form-register p:hover { /* COMBINADO: Hover do link */
+    color: var(--color-primary-light); 
+    text-decoration: underline;
+}
+
+.form-login button[type="submit"], .form-register button[type="submit"] { /* COMBINADO: Botão de submit */
+    background-color: var(--color-primary-light); /* Cor de destaque (Cinza) */
+    color: white;
+    padding: 14px 24px; /* Mais padding */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px 8px rgba(75, 85, 99, 0.3); /* Sombra com nova cor primária */
+}
+
+.form-login button[type="submit"]:hover, .form-register button[type="submit"]:hover { /* COMBINADO: Hover do botão */
+    background-color: #374151; /* Novo Cinza de hover (Slate 800) */
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(75, 85, 99, 0.4);
+}
+
+
+/*===================================================================*/
+/* 5. PÁGINA PRINCIPAL / FEED (.start)                               */
+/*===================================================================*/
+.start {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Espaçamento entre as colunas */
+}
+
+/* COLUNAS LATERAIS (LEFT/RIGHT) */
+.col-left, .col-right {
+    width: 250px; /* Largura fixa para sidebars */
+    height: auto;
+    background-color: var(--color-card-bg); /* Fundo branco para se destacar */
+    border-radius: 16px; /* Mais arredondado */
+    padding: 15px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05); /* Sombra de card mais suave */
+    border: 1px solid #E2E8F0; /* Borda sutil */
+    align-self: flex-start; 
+    position: sticky; 
+    top: 20px; 
+}
+
+/* COLUNA CENTRAL (FEED/FORM) */
+.col-center {
+    width: 50%;
+    max-width: 650px; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- Form de Postagem --- */
+.form-post {
+    width: 100%;
+    background: var(--color-card-bg);
+    border-radius: 16px; /* Mais arredondado */
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #E2E8F0;
+}
+
+.form-post form {
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+}
+
+.form-post input,
+.form-post textarea {
+    padding: 12px;
+    border-radius: 8px; /* Mais arredondado */
+    border: 1px solid #E2E8F0;
+    font-size: 1rem;
+}
+
+.form-post textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-post button {
+    /* UNIFORMIZAÇÃO COM HEADER E NOVO ESTILO */
+    padding: 10px 20px; 
+    background: var(--color-primary-light); /* Cor principal (Cinza) */
+    transition: background 0.3s, transform 0.2s;
+    font-size: 1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px; 
+    color: white; 
+    cursor: pointer;
+    
+    width: fit-content; 
+    align-self: flex-end; 
+    box-shadow: 0 3px 6px rgba(75, 85, 99, 0.3); /* Sombra cinza */
+}
+
+.form-post button:hover {
+    background: #374151; /* Novo Cinza de hover */
+    transform: translateY(-1px); 
+    box-shadow: 0 4px 10px rgba(75, 85, 99, 0.4);
+}
+
+/* Mensagem Flash */
+.mensagem {
+    background-color: #FEF2F2; /* Fundo de erro mais claro */
+    color: var(--color-error);
+    padding: 12px; /* Mais padding */
+    border-radius: 8px;
+    margin-top: 10px;
+    border: 1px solid #FCA5A5; /* Borda de erro mais suave */
+    text-align: center;
+    font-weight: 600;
+}
+
+/* --- Feed de Postagens --- */
+.feed {
+    width: 100%;
+    overflow-y: visible; 
+    padding: 0;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    gap: 15px;
+}
+
+/* Posts Individuais */
+.feed .post {
+    width: 100%;
+    background-color: var(--color-card-bg);
+    border-radius: 16px; /* Mais arredondado */
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05); 
+    padding: 20px;
+    border: 1px solid #E2E8F0;
+    transition: transform 0.3s;
+}
+
+.feed .post:hover {
+    transform: translateY(-1px); /* Efeito de leve flutuação sutil */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Cabeçalho do Post */
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E2E8F0; /* Borda mais clara */
+}
+
+.post-foto-user {
+    width: 45px; 
+    height: 45px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--color-primary-light); /* Borda cinza */
+}
+
+.post-header p:first-of-type {
+    font-weight: bold;
+    color: var(--color-primary-dark); 
+    margin-right: auto; 
+}
+
+/* Conteúdo do Post */
+.post-content {
+    padding-top: 10px;
+    gap: 5px;
+}
+
+.post-content h2 {
+    font-size: 1.4rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 8px;
+}
+
+.post-content p {
+    font-size: 1rem;
+    line-height: 1.6; /* Mais espaçamento de linha para leitura mais leve */
+    color: var(--color-text-light);
+}
+
+/* Botões de Ação do Post (Editar/Excluir) */
+.post-button {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.post-button a {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--color-primary-light); /* Botão Editar em Cinza */
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px; /* Mais arredondado */
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(75, 85, 99, 0.2);
+}
+.post-button a:last-child {
+    background: var(--color-error); /* Cor vermelha para Excluir (mantida para clareza) */
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+}
+
+.post-button a:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+}
+
+/*===================================================================*/
+/* 6. PÁGINA DASHBOARD (#dashboard)                                  */
+/*===================================================================*/
+#dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: var(--color-background);
+    border-radius: 16px;
+}
+
+#dashboard #dados {
+    width: 100%;
+    height: 150px; 
+    /* NOVO: Gradiente Cinza e Preto para uma estética profissional monocromática */
+    background: linear-gradient(90deg, #374151, #1F2937); 
+    border-radius: 16px;
+    margin-bottom: 20px;
+    /* Sombra atualizada para usar a nova cor primary-light (Slate 700) */
+    box-shadow: 0 8px 20px rgba(75, 85, 99, 0.3); 
+    /* Adicione aqui conteúdo de estatísticas, se houver */
+}
+
+#dashboard #info {
+    display: flex;
+    gap: 20px;
+}
+
+#dashboard #info .col-info {
+    width: 50%;
+    height: auto;
+    min-height: 400px;
+    background-color: var(--color-card-bg);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #E2E8F0;
+}
+
+#dashboard #info .col-info h3 {
+    color: var(--color-primary-dark);
+    /* Borda inferior agora usa o Cinza Principal */
+    border-bottom: 3px solid var(--color-primary-light); 
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+#dashboard #info .col-info p {
+    padding: 8px 0;
+    border-bottom: 1px dotted #E2E8F0;
+    font-size: 0.95rem;
+}
+
+/*===================================================================*/
+/* 7. RESPONSIVIDADE (MEDIA QUERIES)                                 */
+/*===================================================================*/
+@media (max-width: 1200px) {
+    .col-left {
+        width: 200px; 
+    }
+    .col-center {
+        width: calc(100% - 220px);
+        max-width: none;
+    }
+}
+
+@media (max-width: 900px) {
+    /* Esconde as colunas laterais em tablets e mobile */
+    .col-left, .col-right {
+        display: none;
+    }
+    .col-center {
+        width: 95%; 
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    header {
+        padding: 0 20px;
+    }
+
+    #dashboard #info {
+        flex-direction: column;
+    }
+    #dashboard #info .col-info {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Ajustes específicos para celular */
+    .form-login, .form-register { /* ADICIONADO: Responsividade para cadastro */
+        margin: 20px;
+        padding: 30px 20px;
+    }
+    header .logo h1 {
+        font-size: 1.3rem;
+    }
+}
+
+
+.erro404 {
+    width: 100%;
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.erro404 img{
+    width: 50%;
+}
+
+.erro500 {
+    width: 100%;
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.erro500 img{
+    width: 50%;
+}
+
+/*===================================================================*/
+/* 7. ESTILOS ESPECÍFICOS PARA A TABELA DO DASHBOARD                  */
+/*===================================================================*/
+
+/* CORREÇÃO CRÍTICA: GARANTE O ESPAÇAMENTO ENTRE OS CARDS (USUÁRIOS E POSTS) */
+#dashboard #info {
+    display: flex; /* Assumindo que o display é flex para que o gap funcione */
+    gap: 30px; /* Aumenta o espaço entre os cartões de Usuários e Posts */
+}
+
+/* NOVO: Regras de largura para Usuários e Posts */
+/* A coluna de Usuários (primeiro .col-info) ocupa 2/3 (flex: 2) */
+#dashboard #info .col-info:first-child {
+    flex: 2; 
+    min-width: 500px; /* Garante que a tabela de usuários não fique apertada */
+}
+
+/* A coluna de Posts (segundo .col-info) ocupa 1/3 (flex: 1) */
+#dashboard #info .col-info:last-child {
+    flex: 1;
+    min-width: 300px; /* Garante um tamanho mínimo para o Posts */
+}
+/* FIM DAS NOVAS REGRAS DE LARGURA */
+
+
+@media (max-width: 900px) {
+    #dashboard #info {
+        flex-direction: column; /* Garante que os cartões fiquem um abaixo do outro no mobile */
+        gap: 20px;
+    }
+    #dashboard #info .col-info {
+        width: 100%;
+        overflow-x: auto; 
+        /* Remove a regra flex e min-width em telas pequenas para usar 100% da largura */
+        flex: unset !important;
+        min-width: unset !important;
+    }
+}
+
+/* Container da Tabela */
+.col-info table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.80em;
+    min-width: 650px; /* Aumentado de 600px para garantir espaço extra */
+    /* NOVO: Remove qualquer borda visível da tabela em si */
+    border: none; 
+}
+
+/* Cabeçalho da Tabela (TH) */
+.col-info th {
+    background-color: var(--color-primary-light); /* Cinza Principal (Slate 700) */
+    color: var(--color-card-bg); /* Texto Branco */
+    text-align: left;
+    padding: 12px 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.col-info tr:first-child th:first-child {
+    border-top-left-radius: 8px;
+}
+.col-info tr:first-child th:last-child {
+    border-top-right-radius: 8px;
+}
+
+
+/* Células da Tabela (TD) */
+.col-info td {
+    padding: 12px 15px;
+    /* NOVO: Borda mais suave e clara para não parecer que está "encostando" */
+    border-bottom: 1px solid #F0F0F0; /* Quase branco */
+    vertical-align: middle;
+    color: var(--color-text-dark);
+    /* GARANTE QUE O CONTEÚDO NÃO VAI QUEBRAR EM COLUNAS DE TAMANHO FIXO (DATA/STATUS) */
+    white-space: nowrap; 
+}
+
+/* Linhas Pares (Zebra Striping) */
+.col-info table tr:nth-child(even) {
+    background-color: #F8F8F8; /* Cinza Muito Claro para listras sutis */
+}
+
+/* Efeito Hover na Linha */
+.col-info table tr:not(:first-child):hover {
+    background-color: #EFEFEF; /* Cor de hover mais suave */
+    cursor: pointer;
+}
+
+/* Estilo para a célula "Nenhum Usuário Cadastrado" */
+.col-info td[colspan="7"] {
+    text-align: center;
+    font-style: italic;
+    color: var(--color-text-light);
+    padding: 20px;
+    background-color: var(--color-card-bg);
+}
+
+/* --- Estilo dos Botões de Ação na Tabela (TD) --- */
+
+.col-info td button {
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    /* NOVO: Sombra mais leve */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08); 
+    white-space: nowrap; 
+    /* AJUSTE DE MARGEM: Adicionado margem lateral para separar do texto/data */
+    margin: 3px 5px; 
+}
+
+/* Botão de Excluir (link <a>) */
+.col-info td a[href*="/excluir/"] {
+    color: var(--color-error); /* Vermelho */
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block; 
+    /* NOVO: Ajusta o padding para que o link "Excluir" não fique colado à borda da célula */
+    padding-right: 10px; 
+}
+
+/* Link de Excluir Post (na coluna Posts) */
+.col-info td a[href*="/excluirpost/"] {
+    color: var(--color-error); 
+    text-decoration: none;
+    margin-right: 10px; /* Reduzido para melhor ajuste */
+    font-weight: 600;
+}
+
+/* Botão Resetar Senha (Ação Neutra/Secundária) */
+.col-info td button:not([class*="status-button"]) {
+    background-color: #E5E7EB; 
+    color: var(--color-text-dark);
+    /* NOVO: Margem à direita do botão para separá-lo da data/status */
+    margin-right: 10px;
+}
+
+.col-info td button:not([class*="status-button"]):hover {
+    background-color: #D1D5DB; 
+}
+
+/* Botões de Status (Banir/Desbanir) */
+/* Botão "Banir" (Ação de Bloqueio - Vermelho) */
+.col-info td a button:contains("Banir") {
+    background-color: var(--color-error); 
+    color: white;
+}
+
+/* Botão "Desbanir" (Ação de Sucesso - Verde) */
+.col-info td a button:contains("Desbanir") {
+    background-color: var(--color-success); 
+    color: white;
+}
+
+.col-info td a button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Estilo de Post na coluna de posts (ajuste fino) */
+.col-info h3 + p { /* O primeiro parágrafo depois do H3 */
+    margin-top: 0;
+}
+
+#dashboard #info .col-info p {
+    display: flex;
+    align-items: center;
+    /* NOVO: Alinha o botão 'X' à esquerda e o texto do post à direita */
+    justify-content: flex-start; 
+    gap: 15px; /* Mais espaço entre o botão X e o texto do post */
+    padding: 8px 0;
+    border-bottom: 1px solid #F0F0F0; /* Borda de separação suave */
+}
+
+#dashboard #info .col-info p:last-child {
+    border-bottom: none;
+}
+
+#dashboard #info .col-info p a button {
+    margin-right: 0;
+    padding: 4px 8px; 
+    font-size: 0.75rem;
+}
+
+/* =============================== */
+/* ESTILO DO TEXTO DE ESTATÍSTICAS */
+/* =============================== */
+
+#dashboard #dados {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+
+    padding: 20px;
+}
+
+/* Caixas individuais (Total de Posts / Total de Usuários) */
+#dashboard .stat-box {
+    background: rgba(255,255,255,0.12);
+    padding: 18px 28px;
+    border-radius: 12px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    text-align: center;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#dashboard .stat-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+
+/* Título */
+#dashboard .stat-box span {
+    display: block;
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin-bottom: 6px;
+}
+
+/* Número */
+#dashboard .stat-box strong {
+    font-size: 1.6rem;
+}
+
+/*===================================================================*/
+/* 9. PÁGINA DE ALTERAÇÃO DE SENHA (BLOG)                            */
+/*===================================================================*/
+
+/* Container principal do blog */
+.blog-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Cabeçalho do blog */
+.blog-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.blog-header h1 {
+    font-size: 2.5rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.blog-header h2 {
+    font-size: 1.8rem;
+    color: var(--color-primary-light);
+    font-weight: 600;
+}
+
+/* Card de alteração de senha */
+.password-change-card {
+    background-color: var(--color-card-bg);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid #E2E8F0;
+    border-top: 5px solid var(--color-primary-light);
+    margin-bottom: 40px;
+}
+
+/* Mensagem de obrigatoriedade */
+.required-message {
+    color: var(--color-error);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 25px;
+    padding: 12px 16px;
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Formulário */
+.password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Grupos de input */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-weight: 600;
+    color: var(--color-text-dark);
+    font-size: 1rem;
+}
+
+.input-group input[type="password"] {
+    padding: 14px 16px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: var(--color-background);
+    font-family: inherit;
+}
+
+.input-group input[type="password"]:focus {
+    border-color: var(--color-primary-light);
+    box-shadow: 0 0 0 3px rgba(75, 85, 99, 0.2);
+    outline: none;
+    background-color: var(--color-card-bg);
+}
+
+/* Container de botões */
+.button-container {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+/* Botões */
+.btn-submit {
+    background-color: var(--color-primary-light);
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 6px rgba(75, 85, 99, 0.3);
+    font-family: inherit;
+}
+
+.btn-submit:hover {
+    background-color: #374151;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(75, 85, 99, 0.4);
+}
+
+.btn-cancelar {
+    background-color: #E5E7EB;
+    color: var(--color-text-dark);
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    font-family: inherit;
+}
+
+.btn-cancelar:hover {
+    background-color: #D1D5DB;
+    transform: translateY(-1px);
+    text-decoration: none;
+    color: var(--color-text-dark);
+}
+
+/* Separador */
+.separator {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #E2E8F0, transparent);
+    margin: 40px 0;
+}
+
+/* Slogan */
+.blog-slogan {
+    text-align: center;
+    color: var(--color-text-light);
+    font-style: italic;
+    font-size: 1.2rem;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #E2E8F0;
+    font-weight: 300;
+}
+
+/*===================================================================*/
+/* RESPONSIVIDADE PARA A PÁGINA DE ALTERAÇÃO DE SENHA               */
+/*===================================================================*/
+
+@media (max-width: 768px) {
+    .blog-container {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+    
+    .blog-header h1 {
+        font-size: 2rem;
+    }
+    
+    .blog-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .password-change-card {
+        padding: 30px 25px;
+    }
+    
+    .button-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-submit,
+    .btn-cancelar {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .password-change-card {
+        padding: 25px 20px;
+    }
+    
+    .blog-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .blog-header h2 {
+        font-size: 1.3rem;
+    }
+    
+    .required-message {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+    }
+    
+    .btn-submit,
+    .btn-cancelar {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+    }
+}
+
+/*===================================================================*/
+/* 10. PÁGINA DE PERFIL DO USUÁRIO                                   */
+/*===================================================================*/
+
+/* Container principal do perfil */
+.perfil {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 40px;
+    background-color: var(--color-card-bg);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid #E2E8F0;
+    border-top: 5px solid var(--color-primary-light);
+}
+
+/* Foto do perfil */
+.foto-perfil {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--color-primary-light);
+    display: block;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Títulos */
+.perfil h2 {
+    text-align: center;
+    color: var(--color-primary-dark);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.perfil h3 {
+    color: var(--color-primary-light);
+    font-size: 1.3rem;
+    margin: 20px 0 15px 0;
+    font-weight: 600;
+}
+
+/* Linha divisória */
+.perfil hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #E2E8F0, transparent);
+    margin: 25px 0;
+}
+
+/* Formulário */
+.perfil form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Grupos de input */
+.perfil label {
+    font-weight: 600;
+    color: var(--color-text-dark);
+    font-size: 1rem;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.perfil input[type="text"],
+.perfil input[type="url"],
+.perfil input[type="file"] {
+    padding: 14px 16px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: var(--color-background);
+    font-family: inherit;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.perfil input[type="text"]:focus,
+.perfil input[type="url"]:focus,
+.perfil input[type="file"]:focus {
+    border-color: var(--color-primary-light);
+    box-shadow: 0 0 0 3px rgba(75, 85, 99, 0.2);
+    outline: none;
+    background-color: var(--color-card-bg);
+}
+
+/* Estilo específico para input de arquivo */
+.perfil input[type="file"] {
+    padding: 12px 16px;
+    background-color: var(--color-card-bg);
+    border: 2px dashed #E2E8F0;
+    cursor: pointer;
+}
+
+.perfil input[type="file"]:hover {
+    border-color: var(--color-primary-light);
+    background-color: var(--color-background);
+}
+
+/* Container de botões */
+.perfil .button-container {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+/* Botões */
+.perfil button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Botão Alterar Senha */
+.perfil a button {
+    background-color: transparent;
+    color: var(--color-primary-light);
+    border: 2px solid var(--color-primary-light);
+    padding: 12px 24px;
+}
+
+.perfil a button:hover {
+    background-color: var(--color-primary-light);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(75, 85, 99, 0.3);
+}
+
+/* Botão Salvar Alterações */
+.perfil button[type="submit"] {
+    background-color: var(--color-primary-light);
+    color: white;
+    box-shadow: 0 3px 6px rgba(75, 85, 99, 0.3);
+}
+
+.perfil button[type="submit"]:hover {
+    background-color: #374151;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(75, 85, 99, 0.4);
+}
+
+/* Slogan do blog */
+.blog-slogan {
+    text-align: center;
+    color: var(--color-text-light);
+    font-style: italic;
+    font-size: 1.2rem;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #E2E8F0;
+    font-weight: 300;
+}
+
+/*===================================================================*/
+/* RESPONSIVIDADE PARA A PÁGINA DE PERFIL                           */
+/*===================================================================*/
+
+@media (max-width: 768px) {
+    .perfil {
+        margin: 20px auto;
+        padding: 30px 25px;
+        max-width: 90%;
+    }
+    
+    .foto-perfil {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .perfil h2 {
+        font-size: 1.5rem;
+    }
+    
+    .perfil h3 {
+        font-size: 1.1rem;
+    }
+    
+    .button-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .perfil a button,
+    .perfil button[type="submit"] {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .perfil {
+        padding: 25px 20px;
+    }
+    
+    .foto-perfil {
+        width: 80px;
+        height: 80px;
+        border-width: 3px;
+    }
+    
+    .perfil h2 {
+        font-size: 1.3rem;
+    }
+    
+    .perfil h3 {
+        font-size: 1rem;
+    }
+    
+    .perfil input[type="text"],
+    .perfil input[type="url"],
+    .perfil input[type="file"] {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+    
+    .perfil button {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+    }
+}

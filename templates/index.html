@@ -1,0 +1,64 @@
+{% extends 'base.html'%}
+{% block conteudo %}
+    
+    <div class="start">
+        <div class="col-left">
+
+        </div>
+        <div class="col-center">
+            {% if 'user' in session %}
+            <div class ="form-post">
+                    <form action="{{ '/editarpost/'+post.idPost|string if post else '/novopost' }}" method="POST">
+
+                                <p>Olá, {{session['user']}}! O que gostaria de postar hoje?</p>
+
+                        <img src="../static/uploads/{{session['foto']}}" class="post-foto-user">
+                        <input type="text" name="titulo" placeholder="Título da postagem" value="{{post.titulo if post else ''}}" required>
+                        <textarea name="conteudo" placeholder="Escreva aqui..."required>{{post.conteudo if post else ''}}</textarea>
+                        <button type="submit">{{ 'Salvar alterações' if post else 'Postar' }}</button>
+
+                           {% with msg = get_flashed_messages()|first %}
+                                {% if msg %}
+                                <p class="mensagem">{{ msg }}</p>
+                                {% endif %}
+                           {% endwith %}
+                    </form>
+                  
+            </div>
+            {% endif %}
+            <div class="feed">
+                {% if not postagens %}
+                    <p>Ainda não temos posts! Volte mais tarde</p>
+                {% else %}
+                {% for post in postagens %}
+                <div class="post">
+                    <div class="post-header">
+                        <img src="../static/uploads/{{ post.foto }}" class="post-foto-user">
+                        <p>{{ post.user }} DISSE:</p>
+                        <p>{{ post.dataPost.strftime("%d/%m/%y") }}</p>
+                    </div>
+                    <div class="post-content">
+                        <h2>{{post.titulo}}</h2>
+                        <p>{{post.conteudo}}</p>
+                        
+                    </div>
+                    {% if post.idUsuario == session.get('idUsuario') or 'admin' in session %}
+                    <div class="post-button">
+                        {% if 'user' in session %}
+                            <a href="/editarpost/{{ post.idPost }}">Editar</a>
+                        {% endif %}
+                            <a href="/excluirpost/{{ post.idPost }}">Excluir</a>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-right">
+
+        </div>
+
+    </div>
+
+{% endblock %}

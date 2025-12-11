@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<div class="blog-container">
+    <div class="blog-header">
+        <h1>Blog</h1>
+        <h2>Altere a sua senha</h2>
+    </div>
+    
+    <div class="password-change-card">
+        <div class="required-message">
+            É obrigatório!
+        </div>
+        
+        <form class="password-form" action="/usuario/novasenha" method="POST">
+            <div class="input-group">
+                <label>Senha:</label>
+                <input type="password" name="senha" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Confirme a nova senha:</label>
+                <input type="password" name="confirmacao" required>
+            </div>
+            
+            <div class="button-container">
+                <button class="btn-submit" type="submit">Cadastrar nova senha</button>
+                <a href="/" class="btn-cancelar">Cancelar</a>
+            </div>
+        </form>
+    </div>
+    
+    <div class="separator"></div>
+    
+    <div class="blog-slogan">
+        Your daily dose of perfect beads
+    </div>
+</div>
+
+{% endblock %}

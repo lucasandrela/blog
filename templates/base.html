@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="../static/style.css"/>
+    <title>Right Beat</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../static/img/lobo.logo.png" >
+            <h1>Blog</h1>
+        </div>
+        <nav>
+            {% if 'user' in session or 'admin' in session %}
+                {% if 'admin' in session %}
+                    <a href="/dashboard"><button>Área ADM</button></a>
+                    <a href="/"><button>Home</button></a>
+                {% endif %}
+                <a href="/logout"><button>Logout</button></a>
+                <a href="/perfil"><button>Profile</button></a>
+                <a href="/"><button>Home</button></a>
+            {% else %}
+                <a href="/login"><button>Sing in</button></a>
+                <a href="/"><button>Home</button></a>
+            {% endif %}
+        </nav>
+
+
+
+    </header>
+    <main>
+
+        {% block conteudo %} {% endblock %}
+
+    </main>
+    <footer>
+        <p>Your daily dose of perfect beats</p>
+    </footer>
+</body>
+</html>
